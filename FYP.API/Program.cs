@@ -14,9 +14,10 @@ var builder = WebApplication.CreateBuilder(args);
 // Add services to the container.
 builder.Services.AddControllers();
 builder.Services.AddSignalR();
-builder.Services.AddDbContext<FYPDbContext>(
-    opts => opts.UseSqlServer(builder.Configuration.GetConnectionString("default"))
-);
+var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
+
+builder.Services.AddDbContext<FYPDbContext>(options =>
+    options.UseNpgsql(connectionString));
 
 // Add services
 builder.Services.AddScoped<IAuthService, AuthService>();
@@ -105,4 +106,7 @@ app.MapHub<FYP.API.Hubs.SignalingHub>("/hubs/signaling");
 app.MapControllers();
 
 
-app.Run();
+var port = Environment.GetEnvironmentVariable("PORT") ?? "8080";
+
+// Listen on all network interfaces (0.0.0.0) on the specified port
+app.Run($"http://0.0.0.0:{port}");
