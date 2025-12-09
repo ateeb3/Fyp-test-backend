@@ -1,0 +1,70 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+
+@model FYP.API.Models.DTO.UserDto
+
+
+@{
+    ViewData["Title"] = "Admin Dashboard";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+<style>
+    .btn-purple {
+        background: #6a11cb;
+        color: white;
+        border: none;
+    }
+
+        .btn-purple:hover {
+            background: #5a0eb8;
+        }
+</style>
+    <div class="container mt-5 d-flex justify-content-center">
+    <div class="card shadow-lg p-4" style="max-width: 500px; width: 100%; border-radius: 20px;">
+        <h3 class="text-center mb-4 text-primary fw-bold">Register Coordinator</h3>
+
+        @if (TempData["Success"] != null)
+        {
+            <div class="alert alert-success text-center">@TempData["Success"]</div>
+        }
+        @if (TempData["Error"] != null)
+        {
+            <div class="alert alert-danger text-center">@TempData["Error"]</div>
+        }
+
+        <form  method="post">
+            <div class="mb-3">
+                <label  class="form-label">Username</label>
+                <input asp-for="UserName" class="form-control" placeholder="Enter username" required />
+                <span asp-validation-for="UserName" class="text-danger small"></span>
+            </div>
+
+            <div class="mb-3">
+                <label  class="form-label">Password</label>
+                <input asp-for="Password" type="password" class="form-control" placeholder="Enter password" required />
+                <span asp-validation-for="Password" class="text-danger small"></span>
+            </div>
+
+            <div class="d-grid mt-3">
+                <button type="submit" class="btn btn-purple fw-semibold">Register</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @await Html.PartialAsync("_ValidationScriptsPartial")
+    <script>
+        // Optional: Auto-hide alerts after 4 seconds
+        setTimeout(function () {
+            const alerts = document.querySelectorAll('.alert');
+            alerts.forEach(alert => {
+                alert.classList.add('fade');
+                setTimeout(() => alert.remove(), 500); // after fade transition
+            });
+        }, 4000);
+    </script>
+}

@@ -1,0 +1,194 @@
+﻿@model FYP.API.Models.DTO.CoordinatorDto
+
+@{
+    ViewData["Title"] = "Add Coordinator";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success">@TempData["Success"]</div>
+}
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">@TempData["Error"]</div>
+}
+@if (TempData["Exception"] != null)
+{
+    <div class="alert alert-warning">@TempData["Exception"]</div>
+}
+
+<form method="post">
+    <div class="accordion mb-4" id="accordionCoordinatorForm">
+        <!-- 1. Personal Information -->
+        <div class="accordion-item">
+            <h2 class="accordion-header" id="headingPersonal">
+                <button class="accordion-button bg-dark-subtle" type="button" data-bs-toggle="collapse" data-bs-target="#collapsePersonal">
+                    Personal Information
+                </button>
+            </h2>
+            <div id="collapsePersonal" class="accordion-collapse collapse show">
+                <div class="accordion-body">
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            @Html.LabelFor(m => m.FirstName)
+                            @Html.TextBoxFor(m => m.FirstName, new { @class = "form-control", placeholder = "First Name" })
+                            @Html.ValidationMessageFor(m => m.FirstName)
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            @Html.LabelFor(m => m.LastName)
+                            @Html.TextBoxFor(m => m.LastName, new { @class = "form-control", placeholder = "Last Name" })
+                            @Html.ValidationMessageFor(m => m.LastName)
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            @Html.LabelFor(m => m.Cnic)
+                            @Html.TextBoxFor(m => m.Cnic, new { @class = "form-control", placeholder = "12345-1234567-1" })
+                            @Html.ValidationMessageFor(m => m.Cnic)
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            @Html.LabelFor(m => m.DateOfBirth)
+                            @Html.TextBoxFor(m => m.DateOfBirth, new { @class = "form-control", type = "date" })
+                            @Html.ValidationMessageFor(m => m.DateOfBirth)
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. Father Information -->
+        <div class="accordion-item">
+            <h2 class="accordion-header" id="headingFather">
+                <button class="accordion-button collapsed bg-dark-subtle" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFather">
+                    Father Information
+                </button>
+            </h2>
+            <div id="collapseFather" class="accordion-collapse collapse">
+                <div class="accordion-body">
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            @Html.LabelFor(m => m.FatherName)
+                            @Html.TextBoxFor(m => m.FatherName, new { @class = "form-control", placeholder = "Father Name" })
+                            @Html.ValidationMessageFor(m => m.FatherName)
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            @Html.LabelFor(m => m.FatherCnic)
+                            @Html.TextBoxFor(m => m.FatherCnic, new { @class = "form-control", placeholder = "12345-1234567-1" })
+                            @Html.ValidationMessageFor(m => m.FatherCnic)
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. Contact Information -->
+        <div class="accordion-item">
+            <h2 class="accordion-header" id="headingContact">
+                <button class="accordion-button collapsed bg-dark-subtle" type="button" data-bs-toggle="collapse" data-bs-target="#collapseContact">
+                    Contact Information
+                </button>
+            </h2>
+            <div id="collapseContact" class="accordion-collapse collapse">
+                <div class="accordion-body">
+                    <div class="row">
+                        <div class="col-md-4 mb-3">
+                            @Html.LabelFor(m => m.PersonalNumber)
+                            @Html.TextBoxFor(m => m.PersonalNumber, new { @class = "form-control", placeholder = "Personal Phone" })
+                            @Html.ValidationMessageFor(m => m.PersonalNumber)
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            @Html.LabelFor(m => m.FatherNumber)
+                            @Html.TextBoxFor(m => m.FatherNumber, new { @class = "form-control", placeholder = "Father Phone" })
+                            @Html.ValidationMessageFor(m => m.FatherNumber)
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            @Html.LabelFor(m => m.EmergencyNumber)
+                            @Html.TextBoxFor(m => m.EmergencyNumber, new { @class = "form-control", placeholder = "Emergency Phone" })
+                            @Html.ValidationMessageFor(m => m.EmergencyNumber)
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 4. Academic Information -->
+        <div class="accordion-item">
+            <h2 class="accordion-header" id="headingAcademic">
+                <button class="accordion-button collapsed bg-dark-subtle" type="button" data-bs-toggle="collapse" data-bs-target="#collapseAcademic">
+                    Academic Information
+                </button>
+            </h2>
+            <div id="collapseAcademic" class="accordion-collapse collapse">
+                <div class="accordion-body">
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            @Html.LabelFor(m => m.Qualification)
+                            @Html.DropDownListFor(m => m.Qualification, (SelectList)ViewBag.Qualification, "Select Qualification", new { @class = "form-select" })
+                            @Html.ValidationMessageFor(m => m.Qualification)
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            @Html.LabelFor(m => m.UniversityName)
+                            @Html.TextBoxFor(m => m.UniversityName, new { @class = "form-control", placeholder = "University Name" })
+                            @Html.ValidationMessageFor(m => m.UniversityName)
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 5. Address -->
+        <div class="accordion-item">
+            <h2 class="accordion-header" id="headingAddress">
+                <button class="accordion-button collapsed bg-dark-subtle" type="button" data-bs-toggle="collapse" data-bs-target="#collapseAddress">
+                    Address
+                </button>
+            </h2>
+            <div id="collapseAddress" class="accordion-collapse collapse">
+                <div class="accordion-body">
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            @Html.LabelFor(m => m.Province)
+                            @Html.DropDownListFor(m => m.Province, (SelectList)ViewBag.Province, "Select Province", new { @class = "form-select" })
+                            @Html.ValidationMessageFor(m => m.Province)
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            @Html.LabelFor(m => m.City)
+                            @Html.TextBoxFor(m => m.City, new { @class = "form-control", placeholder = "City" })
+                            @Html.ValidationMessageFor(m => m.City)
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 6. Assignment Info -->
+        <div class="accordion-item">
+            <h2 class="accordion-header" id="headingAssignment">
+                <button class="accordion-button collapsed bg-dark-subtle" type="button" data-bs-toggle="collapse" data-bs-target="#collapseAssignment">
+                    Assignment Information
+                </button>
+            </h2>
+            <div id="collapseAssignment" class="accordion-collapse collapse">
+                <div class="accordion-body">
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            @Html.Label("DepartmentId", "Department")
+                            @Html.DropDownListFor(m => m.DepartmentId, (SelectList)ViewBag.department, "Assign a Department", new { @class = "form-control" })
+                            @Html.ValidationMessageFor(m => m.DepartmentId)
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            @Html.Label("UserId", "UserName")
+                            @Html.DropDownListFor(m => m.UserId, (SelectList)ViewBag.User, "Assign a UserName", new { @class = "form-control" })
+                            @Html.ValidationMessageFor(m => m.UserId)
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <button type="submit" class="btn btn-dark mt-3">Add Coordinator</button>
+</form>
+

@@ -1,0 +1,26 @@
+# Visual Studio / IDE Files
+.vs/
+*.user
+*.suo
+*.sln.docstates
+
+# Binaries and build artifacts
+[Bb]in/
+[Oo]bj/
+[Dd]ebug/
+[Rr]elease/
+
+# Packages and Dependencies
+*.nupkg
+packages/
+
+# Project configuration (Local)
+*.pubxml
+*.log
+
+# Sensitive Files
+# NOTE: appsettings.Production.json and appsettings.json should be committed,
+# but the connection strings and secrets should be removed or tokenized.
+# However, for simple local testing, we exclude local secrets:
+appsettings.Development.json
+secrets.json
