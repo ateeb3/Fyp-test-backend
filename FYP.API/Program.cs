@@ -106,7 +106,4 @@ app.MapHub<FYP.API.Hubs.SignalingHub>("/hubs/signaling");
 app.MapControllers();
 
 
-var port = Environment.GetEnvironmentVariable("PORT") ?? "8080";
-
-// Listen on all network interfaces (0.0.0.0) on the specified port
-app.Run($"http://0.0.0.0:{port}");
+app.Run();
