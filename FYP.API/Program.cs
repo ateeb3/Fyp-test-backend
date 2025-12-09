@@ -17,8 +17,7 @@ builder.Services.AddSignalR();
 var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
 
 builder.Services.AddDbContext<FYPDbContext>(options =>
-    options.UseNpgsql(connectionString));
-
+    options.UseSqlServer(connectionString));
 // Add services
 builder.Services.AddScoped<IAuthService, AuthService>();
 
